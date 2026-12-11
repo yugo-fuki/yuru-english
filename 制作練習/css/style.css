@@ -1,0 +1,342 @@
+/* ==========================================================
+   Yuru English 紹介ページ スタイル（差し色：オレンジ）
+   方針：白基調・余白ひろめ・スマホ優先（375px〜1280px）
+   ========================================================== */
+
+/* ---------- 色・サイズの基本設定 ---------- */
+:root {
+  --ink: #1f2937;          /* 本文の文字色（白背景で十分なコントラスト） */
+  --sub: #4b5563;          /* 補足の文字色 */
+  --primary: #c2410c;      /* 差し色のオレンジ（白文字を載せても読める濃さ） */
+  --primary-dark: #9a3412; /* ボタンにマウスを乗せたとき */
+  --tint: #fff4ea;         /* 淡い背景色 */
+  --line: #d5dde3;         /* 罫線 */
+  --mark: #ffd9b0;         /* 見出しのマーカー */
+  --focus: #1a56db;        /* キーボード操作時の枠線 */
+  --placeholder: #d9dee3;  /* ダミー画像の灰色 */
+  --radius: 16px;
+  --maxw: 1080px;
+}
+
+/* ---------- リセット・全体 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--primary); }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* 中身の横幅：スマホは左右20pxの余白、PCは最大1080px */
+.container { width: min(100% - 40px, var(--maxw)); margin-inline: auto; }
+
+/* キーボード操作でも「いまどこか」が分かる枠線 */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* 本文へジャンプするリンク（キーボード操作の人向け） */
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 8px;
+  border: 2px solid var(--focus);
+}
+.skip-link:focus { top: 8px; }
+
+/* ---------- 共通パーツ ---------- */
+.section { padding: 64px 0; }
+.section--tint { background: var(--tint); }
+
+.section-title {
+  font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.section-lead {
+  text-align: center;
+  color: var(--sub);
+  max-width: 36em;
+  margin: 0 auto 40px;
+}
+
+/* 「サンプル」の印 */
+.badge-sample {
+  display: inline-block;
+  font-size: .75rem; font-weight: 700; line-height: 1.8;
+  color: #334155; background: #f1f5f9;
+  border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 0 10px; margin-left: 8px; vertical-align: middle;
+}
+.note { font-size: .85rem; color: var(--sub); text-align: center; margin-top: 24px; }
+
+/* カード */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+}
+
+/* ダミー画像（灰色の枠）。縦横比を固定してレイアウトのズレを防ぐ */
+.ph { width: 100%; background: var(--placeholder); border-radius: 12px; object-fit: cover; }
+.ph--hero { aspect-ratio: 4 / 3; }
+.ph--reason { aspect-ratio: 3 / 2; }
+.ph--avatar { width: 56px; height: 56px; aspect-ratio: 1 / 1; border-radius: 50%; flex: none; }
+
+/* ボタン（短く軽い言葉・押しやすい大きさ） */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 12px 28px;
+  font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.5;
+  color: #fff; background: var(--primary);
+  border: 0; border-radius: 999px; text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.btn:hover { background: var(--primary-dark); }
+
+.cta { text-align: center; margin-top: 40px; }
+.cta-note { font-size: .85rem; color: var(--sub); margin-top: 12px; }
+
+/* ---------- ヘッダー ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 16px; padding: 10px 0;
+}
+.logo { font-size: 1.4rem; font-weight: 800; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--primary); }
+
+.site-nav { width: 100%; }
+.nav { display: flex; width: 100%; justify-content: space-between; }
+.nav a {
+  display: block; padding: 10px 10px;
+  font-size: .9rem; font-weight: 600; line-height: 1.5;
+  color: var(--ink); text-decoration: none; border-radius: 8px;
+}
+.nav a:hover { background: var(--tint); }
+
+/* ---------- スマホ用メニュー（ボタン・暗幕は、PCでは出さない） ---------- */
+.menu-toggle, .nav-close, .nav-overlay { display: none; }
+
+.menu-toggle {
+  width: 48px; height: 48px; padding: 0; cursor: pointer;
+  background: #fff; border: 2px solid var(--line); border-radius: 12px;
+}
+.menu-icon { position: relative; display: block; width: 22px; height: 2px; margin: 0 auto; background: var(--ink); }
+.menu-icon::before, .menu-icon::after {
+  content: ""; position: absolute; left: 0; width: 22px; height: 2px; background: var(--ink);
+}
+.menu-icon::before { top: -7px; }
+.menu-icon::after  { top: 7px; }
+
+.nav-close {
+  position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; padding: 0;
+  font: inherit; font-size: 2rem; line-height: 1; color: var(--ink);
+  background: none; border: 0; border-radius: 12px; cursor: pointer;
+}
+
+/* 767px以下：右からスライドして出る（幅は画面の80%）。JSが動くときだけ有効 */
+@media (max-width: 767px) {
+  .js-ready .menu-toggle,
+  .js-ready .nav-close { display: block; }
+  .js-ready .nav-overlay { display: block; }
+
+  .js-ready .site-nav {
+    position: fixed; top: 0; right: 0; z-index: 200;
+    width: 80vw; height: 100vh; height: 100dvh;
+    padding: 72px 24px 24px;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, .15);
+    transform: translateX(100%);
+    visibility: hidden;   /* 閉じている間は、Tabキーでも選べないようにする */
+    transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  .js-ready .site-nav.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform .3s ease, visibility 0s;
+  }
+
+  .js-ready .nav { flex-direction: column; }
+  .js-ready .nav a {
+    padding: 16px 8px; font-size: 1.05rem;
+    border-bottom: 1px solid var(--line); border-radius: 0;
+  }
+
+  /* メニューの外側を暗くする幕 */
+  .js-ready .nav-overlay {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(31, 41, 55, .45);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+  .js-ready .nav-overlay.is-open {
+    opacity: 1; visibility: visible;
+    transition: opacity .3s ease, visibility 0s;
+  }
+
+  /* メニューを開いている間は、後ろのページを動かさない */
+  body.is-menu-open { overflow: hidden; }
+}
+
+/* 768px以上：ふつうの横並びメニュー */
+@media (min-width: 768px) {
+  .site-nav { width: auto; }
+  .nav { width: auto; justify-content: flex-end; gap: 8px; }
+  .nav a { font-size: .95rem; padding: 10px 14px; }
+}
+
+/* ---------- ファーストビュー ---------- */
+.hero { padding: 40px 0 64px; background: linear-gradient(180deg, var(--tint), #fff); }
+.hero-inner { display: grid; gap: 32px; }
+.eyebrow { font-size: .9rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+
+/* 「初心者専用」と「続けられる」は同じ強さで見せる */
+.hero h1 { font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.4; font-weight: 800; }
+.hl { background: linear-gradient(transparent 62%, var(--mark) 62%); padding: 0 .1em; }
+.hero-lead { margin-top: 20px; color: var(--sub); }
+
+.scroll-cue {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 24px; padding: 8px 0;
+  font-weight: 700; color: var(--primary); text-decoration: none;
+}
+.scroll-cue::after { content: "↓"; display: inline-block; animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* ---------- 不安への答え ---------- */
+.worry-grid { display: grid; gap: 16px; }
+.worry-card h3 { font-size: 1.1rem; line-height: 1.6; margin-bottom: 10px; }
+/* 「こたえ」：質問と区別できるよう、色つきの囲み＋塗りつぶしラベルにする */
+.worry-card .answer {
+  margin-top: 14px; padding: 14px 16px 16px 18px;
+  background: var(--tint);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+}
+.answer-label {
+  display: inline-block; margin-bottom: 4px; padding: 0 14px;
+  font-size: .85rem; font-weight: 800; line-height: 1.9; letter-spacing: .08em;
+  color: #fff; background: var(--primary); border-radius: 999px;
+}
+.worry-card .answer p { color: var(--ink); }
+
+/* ---------- 選ばれる理由 ---------- */
+.reason-grid { display: grid; gap: 20px; }
+.reason .label { font-size: .8rem; font-weight: 700; color: var(--primary); margin-top: 16px; }
+.reason h3 { font-size: 1.15rem; line-height: 1.6; margin: 2px 0 8px; }
+.reason p { color: var(--sub); }
+
+/* ---------- はじめ方 ---------- */
+.steps { display: grid; gap: 16px; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 22px 22px 84px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 22px; top: 22px;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 1.3rem; font-weight: 800; color: #fff; background: var(--primary);
+}
+.steps h3 { font-size: 1.1rem; line-height: 1.6; margin-bottom: 4px; }
+.steps p { color: var(--sub); }
+
+/* ---------- 受講生の声 ---------- */
+.voice-grid { display: grid; gap: 16px; }
+.voice blockquote { margin-bottom: 16px; }
+.voice figcaption { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--sub); }
+
+/* ---------- 料金 ---------- */
+.price-card { max-width: 520px; margin-inline: auto; text-align: center; padding: 32px 24px; }
+.price-name { font-weight: 700; color: var(--primary); }
+.price-amount { font-size: 2.6rem; font-weight: 800; line-height: 1.4; margin: 4px 0 16px; }
+.price-amount small { font-size: 1rem; font-weight: 600; }
+.price-list { display: inline-block; text-align: left; }
+.price-list li { position: relative; padding-left: 1.6em; }
+.price-list li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 800; }
+
+/* ---------- よくある質問（アコーディオン） ---------- */
+.faq-list { max-width: 760px; margin-inline: auto; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 56px; padding: 14px 4px;
+  font: inherit; font-weight: 700; line-height: 1.6; text-align: left;
+  color: var(--ink); background: none; border: 0; cursor: pointer;
+}
+.faq-q .q-mark { color: var(--primary); margin-right: 8px; }
+.faq-q::after { content: "＋"; flex: none; color: var(--primary); font-size: 1.2rem; }
+.faq-q[aria-expanded="true"]::after { content: "－"; }
+.faq-a { padding: 0 4px 20px; color: var(--sub); }
+/* JSが使えないときは、ボタンの印を出さず、答えをそのまま見せる */
+html:not(.js-ready) .faq-q::after { display: none; }
+
+/* ---------- 入会フォーム ---------- */
+.join-card { max-width: 520px; margin-inline: auto; padding: 28px 22px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 700; margin-bottom: 6px; }
+.field input {
+  display: block; width: 100%; min-height: 50px; padding: 10px 14px;
+  font: inherit; font-size: 16px;   /* 16px未満だとスマホで勝手に拡大されるため */
+  color: var(--ink); background: #fff;
+  border: 2px solid #64748b; border-radius: 10px;
+}
+.join-card .btn { width: 100%; }
+.form-message {
+  margin-top: 16px; padding: 0; font-weight: 700; color: #334155; text-align: center;
+}
+.form-message.is-shown { padding: 12px 14px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; }
+
+.tel-box { max-width: 520px; margin: 32px auto 0; text-align: center; }
+.tel-link {
+  display: inline-block; padding: 4px 0;
+  font-size: 1.6rem; font-weight: 800; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 5px;
+}
+
+/* ---------- フッター ---------- */
+.site-footer { background: #f3f5f7; padding: 40px 0 48px; text-align: center; }
+.footer-name { font-size: 1.2rem; font-weight: 800; }
+.footer-tel { margin-top: 6px; }
+.footer-tel a { color: var(--ink); font-weight: 700; }
+.footer-note { margin-top: 16px; font-size: .85rem; color: var(--sub); }
+
+/* ---------- スクロールで表示（JSが動くときだけ有効） ---------- */
+.js-ready .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.js-ready .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- タブレット以上（幅720px〜） ---------- */
+@media (min-width: 720px) {
+  .section { padding: 88px 0; }
+  .worry-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .voice-grid { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .steps li { padding: 88px 22px 24px; text-align: center; }
+  .steps li::before { left: 50%; top: 24px; transform: translateX(-50%); }
+}
+
+/* ---------- PC（幅960px〜） ---------- */
+@media (min-width: 960px) {
+  .hero { padding: 72px 0 96px; }
+  .hero-inner { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; }
+  .reason-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+}
+
+/* ---------- 動きを減らす設定の人向け ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js-ready .reveal { opacity: 1 !important; transform: none !important; }
+}
